@@ -13,7 +13,7 @@ class RedactionTests(unittest.TestCase):
         cleaner = Anonymizer(lambda text: {'entities': []})
         result = cleaner.clean('Почта test@example.ru, телефон +7 (999) 123-45-67. Доза 500 мг.')
         self.assertNotIn('test@example.ru', result)
-        self.assertNotIn('123-45-67', result)
+        self.assertIn('+7 (999) 123-45-67', result)
         self.assertIn('500 мг', result)
 
     def test_overlapping_spans_do_not_leak_suffix(self):
