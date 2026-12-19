@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Связь · Видеоконсультация</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="data:," />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#" id="home"
+        ><span><i data-lucide="activity"></i></span>Связь</a
+      >
+      <div class="topTitle">Видеоконсультация</div>
+      <div class="spacer"></div>
+      <button id="demo" hidden class="subtle">
+        <i data-lucide="flask-conical"></i><span>Демо</span>
+      </button>
+      <button id="network" class="subtle">
+        <i data-lucide="signal"></i><span id="netText">Локальная сеть</span>
+      </button>
+      <button id="settings" title="Настройки устройств" aria-label="Настройки устройств">
+        <i data-lucide="settings-2"></i>
+      </button>
+    </header>
+    <section id="lobby" hidden>
+      <div class="card">
+        <div class="lobbyIcon"><i data-lucide="video"></i></div>
+        <h1>Видеоконсультация</h1>
+        <p id="intro">Введите код, который вам передал врач</p>
+        <button id="create" class="primary" hidden><i data-lucide="plus"></i> Создать комнату</button>
+        <div id="or" hidden>или войти как пациент</div>
+        <form id="joinForm">
+          <input
+            id="joinCode"
+            maxlength="6"
+            placeholder="Код комнаты"
+            autocomplete="off"
+            required
+            aria-label="Код комнаты"
+          /><button class="primary" id="join">Войти <i data-lucide="arrow-right"></i></button>
+        </form>
+        <p id="lobbyStatus" role="status"></p>
+        <button id="lastExport" hidden>Скачать последний транскрипт</button>
+        <small><i data-lucide="video-off"></i> Камера и микрофон при входе выключены</small>
+      </div>
+    </section>
+    <main hidden id="call">
+      <section class="stage">
+        <div class="roomLine">
+          <h1>Комната <b id="code"></b></h1>
+          <button id="copy" aria-label="Скопировать код" title="Скопировать код">
+            <i data-lucide="copy"></i>
+          </button>
+          <button id="invite" hidden class="subtle">
+            <i data-lucide="user-plus"></i><span>Пригласить</span>
+          </button>
+          <span class="spacer"></span><span id="connection"><b></b><span>Ожидание</span></span
+          ><time id="clock">00:00</time>
+        </div>
+        <div id="tiles"></div>
+        <div class="tracking">
+          <div class="trackerHead">
+            <h2><i data-lucide="scan-face"></i>Трекинг лица</h2>
+            <span class="spacer"></span>
+            <div id="modes">
+              <button data-mode="off">Выкл.</button
+              ><button data-mode="box" class="active">Рамка</button>
+              <button data-mode="points">Точки</button><button data-mode="mesh">Сетка</button>
+            </div>
+            <button id="calibrate" aria-label="Калибровка" title="Повторить калибровку">
+              <i data-lucide="scan"></i>
+            </button>
+          </div>
+          <div id="analysis">
+            <span id="faceState">Камера пациента выключена</span>
+            <div id="metrics"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="mic" aria-pressed="false"></button
+          ><button id="camera" aria-pressed="false"></button>
+          <button id="speaker" aria-pressed="true"></button>
+          <button id="hangup"><i data-lucide="phone-off"></i><span>Завершить</span></button>
+        </div>
+      </section>
+      <aside id="side">
+        <div class="tabs">
+          <button id="chatTab" class="active">
+            <i data-lucide="message-circle"></i>Чат<b hidden></b>
+          </button>
+          <button id="textTab"><i data-lucide="audio-lines"></i>Транскрипт<b hidden></b></button>
+          <button id="closeSide" aria-label="Скрыть панель"><i data-lucide="x"></i></button>
+        </div>
+        <section id="chat" class="pane">
+          <div id="messages" class="list"></div>
+          <form id="composer">
+            <button
+              type="button"
+              title="Прикрепить изображение"
+              aria-label="Прикрепить изображение"
+              id="attach"
+            >
+              <i data-lucide="paperclip"></i>
+            </button>
+            <input id="draft" placeholder="Сообщение…" autocomplete="off" aria-label="Сообщение" />
+            <button class="primary" id="send" title="Отправить" aria-label="Отправить">
+              <i data-lucide="send-horizontal"></i>
+            </button>
+          </form>
+          <input hidden type="file" id="file" accept="image/*" />
+          <small><i data-lucide="info"></i>Чат без автоматического обезличивания</small>
+        </section>
+        <section id="transcript" class="pane" hidden>
+          <div id="aiBar">
+            <div id="aiStatus"></div>
+            <button id="start" class="primary">Включить транскрибацию</button
+            ><button id="revoke" hidden>Отозвать согласие</button>
+          </div>
+          <div id="rows" class="list"></div>
+          <button id="export"><i data-lucide="download"></i>Сохранить текст</button>
+          <small
+            ><i data-lucide="shield-check"></i>Номера телефонов видны. Проверьте текст перед сохранением.</small
+          >
+        </section>
+      </aside>
+      <button id="showSide"><i data-lucide="message-circle"></i>Диалог</button>
+    </main>
+    <dialog id="dialog">
+      <div id="dialogBody"></div>
+      <button id="close" title="Закрыть" aria-label="Закрыть"><i data-lucide="x"></i></button>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>

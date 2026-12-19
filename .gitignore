@@ -1,15 +1,72 @@
-# Local Python environment and caches
+# Local environments and downloaded models
 .venv/
+venv/
 .cache/
+models/ollama/
+models/whisper/
+node_modules/
+
+# Python caches and tooling
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
 
-# Downloaded local models
-/models/ollama/
-/models/whisper/
-
-# Local runtime output
-/runtime/
-
-# macOS metadata
+# OS / editor files
 .DS_Store
+.AppleDouble/
+._*
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Private configuration (only sanitized examples may be committed)
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+.pypirc
+.netrc
+.aws/
+.ssh/
+credentials.json
+service-account*.json
+secrets.json
+secrets.yaml
+secrets.yml
+*.pem
+*.key
+*.cer
+*.crt
+*.der
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+
+# Consultation data, downloads and runtime output
+runtime/
+received_images/
+exports/
+consultation.txt
+consultation*.txt
+consultation*.json
+consultation*.csv
+consultation*.zip
+*.log
+
+# Generated Windows launcher for this Mac's LAN address and server key
+Patient-Windows*.cmd

@@ -1,0 +1,10 @@
+aiohttp>=3.11,<4
+cryptography>=43
+psutil>=6
+playwright>=1.50,<2
+faster-whisper>=1.1,<2
+mlx-whisper==0.4.3; sys_platform == "darwin" and platform_machine == "arm64"
+numpy>=1.26,<3
+Pillow>=10,<13
+matplotlib>=3.9,<4
+pymorphy3>=2.0.6,<3

@@ -1,0 +1,1 @@
+Whisper Large v3 Turbo (MLX)

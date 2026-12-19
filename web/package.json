@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "name": "telemed-web",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.2.5",
+    "@mediapipe/tasks-vision": "0.10.22-rc.20250304",
+    "esbuild": "0.25.5",
+    "lucide": "0.468.0"
+  }
+}
